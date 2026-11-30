@@ -16,7 +16,17 @@ service cloud.firestore {
           'mate-pastor': 2,
           'cravada-garfo': 2,
           'trocas-material': 2,
-          'partida-guiada': 2
+          'partida-guiada': 2,
+          'controle-centro': 2,
+          'desenvolvimento-pecas': 2,
+          'seguranca-rei': 2,
+          'colunas-abertas': 2,
+          'postos-avancados': 2,
+          'rei-ativo': 2,
+          'peao-passado': 2,
+          'oposicao-reis': 2,
+          'mates-basicos': 2,
+          'afogamento': 2
         };
         let data = request.resource.data;
         return lessonId in exercises

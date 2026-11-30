@@ -152,6 +152,16 @@ O catálogo está em [curriculum.ts](src/data/curriculum.ts). Textos, posições
 | Táticas | `cravada-garfo` | Cravada e garfo |
 | Táticas | `trocas-material` | Trocas favoráveis e contagem de material |
 | Táticas | `partida-guiada` | Partida guiada |
+| Abertura e estratégia | `controle-centro` | Controle do centro |
+| Abertura e estratégia | `desenvolvimento-pecas` | Desenvolvimento das peças |
+| Abertura e estratégia | `seguranca-rei` | Segurança do rei na abertura |
+| Abertura e estratégia | `colunas-abertas` | Torres e colunas abertas |
+| Abertura e estratégia | `postos-avancados` | Postos avançados para cavalos |
+| Finais de partida | `rei-ativo` | O rei ativo no final |
+| Finais de partida | `peao-passado` | O peão passado |
+| Finais de partida | `oposicao-reis` | A oposição dos reis |
+| Finais de partida | `mates-basicos` | Mates com torre e dama |
+| Finais de partida | `afogamento` | Afogamento e como evitá-lo |
 
 ## Rotas
 

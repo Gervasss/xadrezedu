@@ -1,7 +1,9 @@
 import type { LessonContent } from '../../types/lesson';
+import { intermediateLessons } from './intermediateLessons';
 
 // Conteúdo pedagógico indexado pelo mesmo ID usado no catálogo de módulos e nas rotas.
 export const lessonContent: Record<string, LessonContent> = {
+  ...intermediateLessons,
   'tabuleiro-coordenadas': {
     paragraphs: [
       'O tabuleiro tem 64 casas: oito colunas e oito fileiras. As colunas recebem letras de a até h; as fileiras, números de 1 até 8. Cada casa tem um endereço, como e4.',

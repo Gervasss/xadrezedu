@@ -23,4 +23,28 @@ export const learningModules = [
       { id: 'partida-guiada', title: 'Partida guiada' },
     ],
   },
+  {
+    id: 'abertura-estrategia',
+    title: 'Abertura e estratégia',
+    description: 'Dispute o centro, desenvolva as peças e aprenda a encontrar casas e colunas úteis.',
+    lessons: [
+      { id: 'controle-centro', title: 'Controle do centro' },
+      { id: 'desenvolvimento-pecas', title: 'Desenvolvimento das peças' },
+      { id: 'seguranca-rei', title: 'Segurança do rei na abertura' },
+      { id: 'colunas-abertas', title: 'Torres e colunas abertas' },
+      { id: 'postos-avancados', title: 'Postos avançados para cavalos' },
+    ],
+  },
+  {
+    id: 'finais',
+    title: 'Finais de partida',
+    description: 'Ative o rei, use peões passados e pratique mates básicos e posições de empate.',
+    lessons: [
+      { id: 'rei-ativo', title: 'O rei ativo no final' },
+      { id: 'peao-passado', title: 'O peão passado' },
+      { id: 'oposicao-reis', title: 'A oposição dos reis' },
+      { id: 'mates-basicos', title: 'Mates com torre e dama' },
+      { id: 'afogamento', title: 'Afogamento e como evitá-lo' },
+    ],
+  },
 ];

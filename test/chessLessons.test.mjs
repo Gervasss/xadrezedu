@@ -26,8 +26,13 @@ for (const module of learningModules) {
   }
 }
 
-test('as duas posições de mate terminam realmente em xeque-mate', () => {
-  for (const exercise of [lessonContent['mate-pastor'].exercises[0], lessonContent['partida-guiada'].exercises[1]]) {
+test('os exercícios de mate terminam realmente em xeque-mate', () => {
+  for (const exercise of [
+    lessonContent['mate-pastor'].exercises[0],
+    lessonContent['partida-guiada'].exercises[1],
+    ...lessonContent['mates-basicos'].exercises,
+    lessonContent.afogamento.exercises[1],
+  ]) {
     const game = createExerciseGame(exercise);
     for (const step of exercise.steps) {
       playCoordinateMove(game, step.move);
@@ -35,6 +40,13 @@ test('as duas posições de mate terminam realmente em xeque-mate', () => {
     }
     assert.ok(game.isCheckmate());
   }
+});
+
+test('o exercício de afogamento termina em empate', () => {
+  const [exercise] = lessonContent.afogamento.exercises;
+  const game = createExerciseGame(exercise);
+  playCoordinateMove(game, exercise.steps[0].move);
+  assert.ok(game.isStalemate());
 });
 
 test('roque, promoção e en passant atualizam corretamente as peças', () => {

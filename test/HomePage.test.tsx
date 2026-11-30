@@ -19,15 +19,17 @@ it('mostra a trilha vazia e consulta o UID autenticado', () => {
   mount();
   expect(useLessonProgress).toHaveBeenCalledWith(student.uid);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Olá, Ana!');
-  expect(screen.getByText('0/10')).toBeInTheDocument();
-  expect(screen.getAllByRole('link', { name: 'Estudar' })).toHaveLength(10);
+  expect(screen.getByText('0/20')).toBeInTheDocument();
+  expect(screen.getAllByRole('link', { name: 'Estudar' })).toHaveLength(20);
+  expect(screen.getByRole('heading', { name: 'Abertura e estratégia' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Finais de partida' })).toBeInTheDocument();
 });
 
 it('mostra conclusões e progresso de cada módulo', () => {
   vi.mocked(useLessonProgress).mockReturnValue({ uid: student.uid, status: 'ready', completed: new Set(['cavalo']), retry });
   mount();
-  expect(screen.getByText('1/10')).toBeInTheDocument();
-  expect(screen.getByText('10%')).toBeInTheDocument();
+  expect(screen.getByText('1/20')).toBeInTheDocument();
+  expect(screen.getByText('5%')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Revisar' })).toHaveAttribute('href', '/licoes/cavalo');
   expect(screen.getAllByRole('progressbar')[0]).toHaveAttribute('value', '1');
   expect(screen.getAllByRole('progressbar')[1]).toHaveAttribute('value', '0');
@@ -45,16 +47,16 @@ it('não apresenta carregamento como progresso zero', () => {
   vi.mocked(useLessonProgress).mockReturnValue({ uid: student.uid, status: 'loading', completed: new Set(), retry });
   mount();
   expect(screen.getByText(/Buscando seu progresso/)).toBeInTheDocument();
-  expect(screen.queryByText('0/10')).not.toBeInTheDocument();
+  expect(screen.queryByText('0/20')).not.toBeInTheDocument();
   expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-  expect(screen.getAllByText('Conclusão não verificada')).toHaveLength(10);
+  expect(screen.getAllByText('Conclusão não verificada')).toHaveLength(20);
 });
 
 it('mostra o erro e oferece nova consulta', async () => {
   vi.mocked(useLessonProgress).mockReturnValue({ uid: student.uid, status: 'error', error: 'Permissão negada', completed: new Set(), retry });
   mount();
   expect(screen.getByRole('alert')).toHaveTextContent('Permissão negada');
-  expect(screen.queryByText('0/10')).not.toBeInTheDocument();
+  expect(screen.queryByText('0/20')).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
   expect(retry).toHaveBeenCalledOnce();
 });
