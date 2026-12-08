@@ -1,5 +1,4 @@
 .login-mobile {
-  /* Reset Básico */
   * {
     box-sizing: border-box;
   }
@@ -8,54 +7,82 @@
     margin: 0;
     padding: 0;
     background-color: var(--surface);
-    font-family: var(--font-family);
     color: var(--on-surface);
+    font-family: var(--font-family);
     -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Layout Principal */
-  & {
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    padding: env(safe-area-inset-top, 0) var(--space-4) env(safe-area-inset-bottom, 0);
+  }
+
+  .mobile-topbar {
+    min-height: 3.5rem;
+    flex-shrink: 0;
+    padding: max(var(--space-3), env(safe-area-inset-top, 0px)) max(var(--space-4), env(safe-area-inset-right, 0px)) var(--space-3) max(var(--space-4), env(safe-area-inset-left, 0px));
+    background: var(--header-login-surface);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--olive);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .topbar-brand,
+  .topbar-language {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .topbar-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .topbar-language {
+    color: var(--header-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .topbar-language .material-symbols-outlined {
+    font-size: 18px;
+    color: var(--header-accent);
   }
 
   .main-content {
-    flex: 1;
-    max-width: 400px;
-    margin: 0 auto;
+    flex: 1 0 auto;
+    max-width: 420px;
     width: 100%;
-    padding-bottom: var(--space-12);
+    margin: 0 auto;
+    padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right, 0px)) max(var(--space-4), env(safe-area-inset-bottom, 0px)) max(var(--space-4), env(safe-area-inset-left, 0px));
+    min-height: 0;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: var(--space-4);
   }
 
-  /* Header & Brand */
   .header-section {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding-top: var(--space-2);
     gap: var(--space-2);
+    padding: 0 var(--space-2);
   }
 
-  .logo-container {
-    width: 9rem;
-    height: 7rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .logo-img {
-    width: 100%;
-    height: 100%;
+  .mobile-brand-mark {
+    display: block;
+    width: 3rem;
+    height: 3rem;
     object-fit: contain;
-    filter: drop-shadow(var(--shadow-logo));
-    user-select: none;
+    flex-shrink: 0;
   }
 
   .brand-text {
@@ -66,24 +93,28 @@
   }
 
   .brand-title {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: var(--weight-extrabold);
     margin: 0;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   .brand-subtitle {
     font-size: var(--text-base);
     color: var(--on-surface-variant);
     margin: 0;
+    max-width: 23rem;
   }
 
-  /* Card de Autenticação */
   .auth-card {
-    box-shadow: var(--shadow-auth-mobile);
+    min-width: 0;
     padding: var(--space-4);
+    width: 100%;
+    margin-inline: auto;
+    gap: var(--space-3);
   }
 
-  /* Tabs */
   .tab-container {
     background-color: var(--surface-container-low);
     padding: var(--space-1);
@@ -96,13 +127,12 @@
     border-radius: var(--radius-sm);
   }
 
-  /* Social Button */
   .social-btn {
-    transition: transform var(--duration-fast);
+    transition: background-color var(--duration-fast);
   }
 
+  .social-btn:hover,
   .social-btn:active {
-    transform: translateY(2px);
     background-color: var(--surface-container);
   }
 
@@ -111,7 +141,6 @@
     height: 20px;
   }
 
-  /* Divider */
   .divider {
     gap: var(--space-3);
   }
@@ -127,11 +156,10 @@
     font-weight: var(--weight-semibold);
   }
 
-  /* Forms */
   .form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .forgot-link {
@@ -145,13 +173,15 @@
 
   .input-wrapper {
     background-color: var(--surface-container-low);
+    border: 1px solid var(--outline);
     border-radius: var(--radius-md);
-    transition: all var(--duration-normal);
+    transition: background-color var(--duration-normal);
   }
 
   .input-wrapper:focus-within {
     background-color: var(--surface-container-lowest);
-    box-shadow: 0 0 0 1px var(--primary);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   .input-icon {
@@ -163,6 +193,8 @@
     background: transparent;
     padding: var(--space-3);
     outline: none;
+    font-size: var(--text-md);
+    min-height: var(--touch-target);
   }
 
   .input-field::placeholder {
@@ -184,7 +216,6 @@
     color: var(--on-surface);
   }
 
-  /* Checkbox */
   .checkbox-group {
     display: flex;
     justify-content: space-between;
@@ -200,7 +231,6 @@
     accent-color: var(--primary);
   }
 
-  /* Button Primary */
   .btn-primary {
     width: 100%;
     font-size: var(--text-lg);
@@ -213,57 +243,111 @@
     justify-content: center;
     gap: var(--space-2);
     box-shadow: var(--shadow-button);
-    transition: transform var(--duration-fast);
+    transition: background-color var(--duration-control), transform var(--duration-control);
   }
 
   .btn-primary:active {
-    transform: translateY(4px);
     box-shadow: var(--shadow-button-flat);
-    background-color: var(--primary-container);
+    background-color: var(--primary-active);
   }
 
-  /* Cards de Conquistas */
-  .features-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-  }
-
-  .feature-card {
-    background-color: var(--surface-container-low);
-    padding: var(--space-3);
-    border-radius: var(--radius-md);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .feature-icon-wrapper {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .icon-yellow {
-    background-color: var(--secondary-container);
-    color: var(--on-secondary-container);
-  }
-
-  .icon-purple {
-    background-color: var(--tertiary-fixed);
-    color: var(--on-tertiary-fixed);
-  }
-
-  .auth-error, .auth-message {
+  .auth-error,
+  .auth-message {
     margin: 0;
   }
 
   .account-email {
     overflow-wrap: anywhere;
   }
+}
 
+.login-mobile {
+  .mobile-topbar .brand-wordmark {
+    color: var(--header-text);
+    font-size: var(--text-lg);
+  }
+
+  .mobile-topbar .brand-wordmark > span {
+    color: var(--header-brand-accent);
+  }
+
+  .brand-title .typing-line {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+    animation-timing-function: steps(19, end);
+  }
+
+  .brand-subtitle {
+    text-wrap: pretty;
+    animation: edu-enter var(--duration-enter) var(--ease-enter) both;
+  }
+
+  .input-icon {
+    flex-shrink: 0;
+    margin-left: var(--space-3);
+  }
+
+  .input-action {
+    flex-shrink: 0;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    justify-content: center;
+    margin-right: 0;
+  }
+
+  .social-icon,
+  .topbar-logo {
+    flex-shrink: 0;
+  }
+
+  .btn-primary {
+    padding-inline: var(--space-3);
+    font-size: var(--text-md);
+    text-align: center;
+  }
+
+  .btn-primary .material-symbols-outlined {
+    flex-shrink: 0;
+  }
+
+  .divider-text {
+    text-align: center;
+  }
+
+  .checkbox-input {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 360px) {
+    .auth-card {
+      padding: var(--space-3);
+    }
+
+    .brand-title {
+      font-size: var(--text-2xl);
+    }
+
+  }
+
+  /* Compactação por altura: sem ocultar controles nem bloquear rolagem. */
+  @media (max-height: 720px) {
+    .main-content { padding-block: var(--space-3) max(var(--space-3), env(safe-area-inset-bottom, 0px)); gap: var(--space-3); }
+    .header-section { gap: var(--space-1); }
+    .mobile-brand-mark { width: 2.25rem; height: 2.25rem; }
+    .brand-title { font-size: var(--text-2xl); }
+    .auth-card { padding: var(--space-3); gap: var(--space-2); }
+    .form { gap: var(--space-2); }
+    .social-btn, .btn-primary { padding-block: var(--space-2); }
+    .input-field { padding-block: var(--space-2); min-height: var(--touch-target); }
+    .checkbox-group { padding-top: 0; }
+  }
+  @media (max-height: 600px) {
+    .main-content { padding-block: var(--space-2) max(var(--space-2), env(safe-area-inset-bottom, 0px)); gap: var(--space-2); }
+    .auth-card, .form { gap: var(--space-compact); }
+    /* Em telas baixas, a marca compartilha a linha do título sem aumentar a altura. */
+    .header-section { flex-direction: row; justify-content: center; gap: var(--space-2); padding-inline: 0; }
+    .brand-text { min-width: 0; }
+    .mobile-brand-mark { width: 1.75rem; height: 1.75rem; }
+  }
 }

@@ -79,3 +79,30 @@ it('bloqueia tabuleiro e reinício quando desabilitado', async () => {
   expect(onComplete).not.toHaveBeenCalled();
   expect(onReset).not.toHaveBeenCalled();
 });
+
+it('distingue captura, xeque e último lance sem depender apenas da cor', async () => {
+  const { user, onComplete } = mount({
+    title: 'Capture o atacante', instruction: 'Capture em e2.', hint: 'Use o rei.', explanation: 'Xeque resolvido.',
+    fen: '7k/8/8/8/8/8/4r3/4K3 w - - 0 1', steps: [{ move: 'e1e2' }],
+  });
+  expect(square('e1')).toHaveClass('in-check');
+  expect(square('e1')).toHaveAccessibleName(/em xeque/);
+  await user.click(square('e1'));
+  expect(square('e2')).toHaveClass('capture', 'legal');
+  expect(square('e2')).toHaveAccessibleName(/captura disponível/);
+  await user.click(square('e2'));
+  expect(onComplete).toHaveBeenCalledOnce();
+  expect(square('e1')).toHaveClass('last-move');
+  expect(square('e2')).toHaveAccessibleName(/último lance/);
+  expect(square('e2')).not.toHaveClass('in-check');
+  await user.click(screen.getByRole('button', { name: 'Reiniciar exercício' }));
+  expect(square('e1')).toHaveClass('in-check');
+  expect(square('e2')).not.toHaveClass('last-move');
+});
+
+it('marca a captura en passant mesmo quando o destino está vazio', async () => {
+  const { user } = mount(lessonContent['peao-promocao'].exercises[2]);
+  await user.click(square('e5'));
+  expect(square('d6')).toHaveClass('legal', 'capture');
+  expect(square('d6')).toHaveAccessibleName(/vazia.*captura disponível/);
+});

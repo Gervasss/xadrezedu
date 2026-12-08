@@ -110,7 +110,7 @@ export default function HomePage({ user }: { user: User }) {
       <footer className="footer-area">
         <div className="footer-content">
           <div className="footer-left">
-            <strong>xadrezEdu</strong>
+            <strong>xadrez<span>Edu</span></strong>
             <span>© {new Date().getFullYear()}. Aprenda xadrez de forma descomplicada.</span>
           </div>
           <div className="footer-links">
