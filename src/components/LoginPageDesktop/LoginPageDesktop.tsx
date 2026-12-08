@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import { useLoginForm } from '../hooks/useLoginForm';
-import logo from '../../assets/logo_xadrezedu1.png';
+import logoMark from '../../assets/logo_xadrezedu.svg';
+import logoHeader from '../../assets/logo_xadrezedu_header.svg';
 import './LoginPageDeesktop.css';
 
 // Renderiza o formulário de autenticação otimizado para telas desktop.
@@ -11,33 +12,25 @@ export default function LoginPageDesktop({ authenticated = false }: { authentica
 
     return (
         <div className="login-desktop">
-            {/* Header */}
             <header className="app-header">
                 <div className="header-content">
                     <div className="header-logo">
-                        <img
-                            alt="xadrezEdu Logo"
-                            src={logo}
-                        />
-                        <span>xadrezEdu</span>
+                        <img alt="" aria-hidden="true" src={logoHeader} />
+                        <span className="brand-wordmark">xadrez<span>Edu</span></span>
                     </div>
                     <div className="header-actions">
-                        <div className="header-btn">
+                        <div className="header-btn" aria-label="Idioma atual: português do Brasil">
                             <span className="material-symbols-outlined text-[20px]">language</span>
                             <span>PT-BR</span>
                             <span className="material-symbols-outlined text-[16px]">expand_more</span>
                         </div>
-
                     </div>
                 </div>
             </header>
 
-            {/* Main Layout */}
             <main className="main-wrapper">
                 <div className="content-container">
                     <div className="grid-layout">
-
-                        {/* Hero Section (Left) */}
                         <div className="hero-section">
                             <div className="hero-badge">
                                 <span className="pulse-dot"></span>
@@ -45,55 +38,51 @@ export default function LoginPageDesktop({ authenticated = false }: { authentica
                             </div>
                             <div>
                                 <h1 className="hero-title">
-                                    Domine o tabuleiro do <span className="highlight">zero ao mestre</span>
+                                    Domine o tabuleiro do <span className="highlight typing-line">zero ao mestre</span>
                                 </h1>
-                                <br></br>
                                 <p className="hero-desc">
                                     Aprenda táticas, aberturas e finais com metodologia interativa e desafios adaptados ao seu ritmo.
                                 </p>
                             </div>
-                           
+                            <div className="hero-highlights" aria-label="Destaques da plataforma">
+                                <span className="hero-chip">20 lições guiadas</span>
+                                <span className="hero-chip">Exercícios interativos</span>
+                                <span className="hero-chip">Progresso acompanhável</span>
+                            </div>
+                            <div className="hero-showcase">
+                                <img className="hero-logo-mark" src={logoMark} alt="" aria-hidden="true" />
+                                <ul className="hero-features">
+                                    <li className="feature-item"><span className="material-symbols-outlined" aria-hidden="true">menu_book</span>Aprendizado progressivo</li>
+                                    <li className="feature-item"><span className="material-symbols-outlined" aria-hidden="true">target</span>Exercícios interativos</li>
+                                    <li className="feature-item"><span className="material-symbols-outlined" aria-hidden="true">monitoring</span>Acompanhe sua evolução</li>
+                                </ul>
+                            </div>
                         </div>
 
-                        {/* Auth Card Section (Right) */}
                         <div className="auth-section">
                             <div className="auth-card">
-
-                                {/* Auth Header */}
                                 <div className="auth-card-header">
                                     <div className="header-logo">
-                                        <img
-                                            alt="xadrezEdu Logo"
-                                            src={logo}
-                                        />
-                                        <span>xadrezEdu</span>
+                                        <img alt="" aria-hidden="true" src={logoMark} />
+                                        <span className="brand-wordmark">xadrez<span>Edu</span></span>
                                     </div>
                                     <span className="secure-badge">Acesso Seguro</span>
                                 </div>
 
-                                {/* Tabs Switcher */}
+                                <div className="auth-welcome">
+                                    <h2>{isLogin ? 'Bem-vindo!' : 'Comece sua jornada'}</h2>
+                                    <p>Sua próxima jogada começa aqui.</p>
+                                </div>
+
                                 <div className="tabs-container">
-                                    <button
-                                        type="button"
-                                        onClick={() => switchMode(true)}
-                                        disabled={busy}
-                                        aria-pressed={isLogin}
-                                        className={`tab-btn ${isLogin ? 'active' : ''}`}
-                                    >
+                                    <button type="button" onClick={() => switchMode(true)} disabled={busy} aria-pressed={isLogin} className={`tab-btn ${isLogin ? 'active' : ''}`}>
                                         Entrar
                                     </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => switchMode(false)}
-                                        disabled={busy}
-                                        aria-pressed={!isLogin}
-                                        className={`tab-btn ${!isLogin ? 'active' : ''}`}
-                                    >
+                                    <button type="button" onClick={() => switchMode(false)} disabled={busy} aria-pressed={!isLogin} className={`tab-btn ${!isLogin ? 'active' : ''}`}>
                                         Criar Conta
                                     </button>
                                 </div>
 
-                                {/* Social Login Button */}
                                 <button type="button" className="social-btn" onClick={handleGoogle} disabled={busy}>
                                     <svg viewBox="0 0 24 24">
                                         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
@@ -104,61 +93,32 @@ export default function LoginPageDesktop({ authenticated = false }: { authentica
                                     <span>Continuar com o Google</span>
                                 </button>
 
-                                {/* Divider */}
                                 <div className="divider">
                                     <div className="divider-line"></div>
                                     <span className="divider-text">ou continue com e-mail</span>
                                 </div>
 
-                                {/* Main Form */}
                                 {error && <p className="auth-error" role="alert">{error}</p>}
                                 {message && <p className="auth-message" role="status">{message}</p>}
                                 <form className="auth-form" onSubmit={handleSubmit} aria-busy={busy}>
-
-                                    {/* Name Field (Register only) */}
                                     {!isLogin && (
                                         <div className="form-group">
                                             <label htmlFor="input-name" className="input-label">Nome completo</label>
                                             <div className="input-wrapper">
                                                 <span className="material-symbols-outlined input-icon">person</span>
-                                                <input
-                                                    type="text"
-                                                    id="input-name"
-                                                    name="name"
-                                                    autoComplete="name"
-                                                    value={name}
-                                                    onChange={(event) => setName(event.target.value)}
-                                                    required
-                                                    disabled={busy}
-                                                    placeholder="Como quer ser chamado?"
-                                                    className="input-field"
-                                                />
+                                                <input type="text" id="input-name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required disabled={busy} placeholder="Como quer ser chamado?" className="input-field" />
                                             </div>
                                         </div>
                                     )}
 
-                                    {/* Email Field */}
                                     <div className="form-group">
                                         <label htmlFor="input-email" className="input-label">E-mail</label>
                                         <div className="input-wrapper">
                                             <span className="material-symbols-outlined input-icon">mail</span>
-                                            <input
-                                                type="email"
-                                                id="input-email"
-                                                ref={emailInput}
-                                                name="email"
-                                                autoComplete="email"
-                                                value={email}
-                                                onChange={(event) => setEmail(event.target.value)}
-                                                required
-                                                disabled={busy}
-                                                placeholder="seu.email@exemplo.com"
-                                                className="input-field"
-                                            />
+                                            <input type="email" id="input-email" ref={emailInput} name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={busy} placeholder="seu.email@exemplo.com" className="input-field" />
                                         </div>
                                     </div>
 
-                                    {/* Password Field */}
                                     <div className="form-group">
                                         <div className="form-header">
                                             <label htmlFor="input-password" className="input-label">Senha</label>
@@ -168,35 +128,13 @@ export default function LoginPageDesktop({ authenticated = false }: { authentica
                                         </div>
                                         <div className="input-wrapper">
                                             <span className="material-symbols-outlined input-icon">lock</span>
-                                            <input
-                                                type={showPassword ? "text" : "password"}
-                                                id="input-password"
-                                                name="password"
-                                                autoComplete={isLogin ? 'current-password' : 'new-password'}
-                                                value={password}
-                                                onChange={(event) => setPassword(event.target.value)}
-                                                minLength={isLogin ? undefined : 6}
-                                                required
-                                                disabled={busy}
-                                                placeholder="••••••••"
-                                                className="input-field"
-                                                style={{ paddingRight: '2.5rem' }} // Space for the eye icon
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowPassword(!showPassword)}
-                                                className="password-toggle"
-                                                aria-label="Alternar visibilidade da senha"
-                                                aria-pressed={showPassword}
-                                            >
-                                                <span className="material-symbols-outlined text-[20px]">
-                                                    {showPassword ? "visibility_off" : "visibility"}
-                                                </span>
+                                            <input type={showPassword ? 'text' : 'password'} id="input-password" name="password" autoComplete={isLogin ? 'current-password' : 'new-password'} value={password} onChange={(event) => setPassword(event.target.value)} minLength={isLogin ? undefined : 6} required disabled={busy} placeholder="••••••••" className="input-field" style={{ paddingRight: '2.5rem' }} />
+                                            <button type="button" onClick={() => setShowPassword(!showPassword)} className="password-toggle" aria-label="Alternar visibilidade da senha" aria-pressed={showPassword}>
+                                                <span className="material-symbols-outlined text-[20px]">{showPassword ? 'visibility_off' : 'visibility'}</span>
                                             </button>
                                         </div>
                                     </div>
 
-                                    {/* Form Options (Remember Me / SSL) */}
                                     <div className="form-options">
                                         <label className="checkbox-label">
                                             <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} disabled={busy} className="checkbox-input" />
@@ -208,18 +146,13 @@ export default function LoginPageDesktop({ authenticated = false }: { authentica
                                         </span>
                                     </div>
 
-                                    {/* Submit Button */}
                                     <button type="submit" className="submit-btn" disabled={busy}>
-                                        <span>{busy ? 'Aguarde…' : isLogin ? "Entrar na Minha Conta" : "Criar Minha Conta Grátis"}</span>
+                                        <span>{busy ? 'Aguarde…' : isLogin ? 'Entrar na Minha Conta' : 'Criar Minha Conta Grátis'}</span>
                                         <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
                                     </button>
                                 </form>
-
-                              
-
                             </div>
                         </div>
-
                     </div>
                 </div>
             </main>

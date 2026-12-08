@@ -38,6 +38,13 @@ describe.each([['desktop', LoginPageDesktop], ['mobile', LoginPageMobile]] as co
     await user.type(screen.getByLabelText('Senha'), 'senha123');
   }
 
+  it('mantém o título completo e a ação de autenticação acessíveis durante a animação', () => {
+    mount();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Domine o tabuleiro/);
+    expect(screen.getByRole('heading', { name: 'Bem-vindo!' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Entrar na Minha Conta/ })).toBeEnabled();
+  });
+
   it('permite alternar cadastro, visibilidade da senha e lembrar sessão', async () => {
     const user = mount();
     expect(screen.queryByLabelText(/Nome completo/i)).not.toBeInTheDocument();

@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import { useLoginForm } from '../hooks/useLoginForm';
-import logo from '../../assets/logo_xadrezedu1.png';
+import logoMark from '../../assets/logo_xadrezedu.svg';
+import logoHeader from '../../assets/logo_xadrezedu_header.svg';
 import './LoginPageMobile.css';
 
 // Renderiza o formulário de autenticação otimizado para telas móveis.
@@ -11,36 +12,39 @@ export default function LoginPageMobile({ authenticated = false }: { authenticat
 
     return (
         <div className="login-mobile app-wrapper">
+            <header className="mobile-topbar">
+                <div className="topbar-brand">
+                    <img alt="" aria-hidden="true" className="topbar-logo" src={logoHeader} />
+                    <span className="brand-wordmark">xadrez<span>Edu</span></span>
+                </div>
+                <div className="topbar-language">
+                    <span className="material-symbols-outlined" aria-hidden="true">language</span>
+                    <span>PT-BR</span>
+                </div>
+            </header>
+
             <main className="main-content">
-                {/* Header & Brand Showcase */}
                 <section className="header-section">
-                    <div className="logo-container">
-                        <img alt="xadrezEdu Logo" className="logo-img" src={logo} />
-                    </div>
+                    <img className="mobile-brand-mark" src={logoMark} alt="" aria-hidden="true" />
                     <div className="brand-text">
-                        <h1 className="brand-title">Domine o tabuleiro!</h1>
-                        <p className="brand-subtitle">
-                            Aprenda xadrez do zero, passo a passo e de forma divertida.
-                        </p>
+                        <h1 className="brand-title">Domine o tabuleiro! <span className="typing-line">Uma jogada por vez.</span></h1>
+                        <p className="brand-subtitle">Aprenda xadrez no seu ritmo.</p>
                     </div>
-         
                 </section>
 
-                {/* Interactive Auth Card Container */}
                 <section className="auth-card">
-                    {/* Tab Pill Switcher */}
+                    <div className="auth-welcome">
+                        <h2>{isLogin ? 'Bem-vindo!' : 'Comece sua jornada'}</h2>
+                    </div>
                     <div className="tab-container">
-                        <button type="button" onClick={() => switchMode(true)} disabled={busy}
-                            aria-pressed={isLogin} className={`tab-btn ${isLogin ? 'active' : ''}`}>
+                        <button type="button" onClick={() => switchMode(true)} disabled={busy} aria-pressed={isLogin} className={`tab-btn ${isLogin ? 'active' : ''}`}>
                             Entrar
                         </button>
-                        <button type="button" onClick={() => switchMode(false)} disabled={busy}
-                            aria-pressed={!isLogin} className={`tab-btn ${!isLogin ? 'active' : ''}`}>
+                        <button type="button" onClick={() => switchMode(false)} disabled={busy} aria-pressed={!isLogin} className={`tab-btn ${!isLogin ? 'active' : ''}`}>
                             Criar Conta
                         </button>
                     </div>
 
-                    {/* Social Auth CTA */}
                     <button type="button" className="social-btn" onClick={handleGoogle} disabled={busy}>
                         <svg className="social-icon" viewBox="0 0 24 24">
                             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
@@ -51,42 +55,33 @@ export default function LoginPageMobile({ authenticated = false }: { authenticat
                         <span>Continuar com o Google</span>
                     </button>
 
-                    {/* Visual Divider */}
                     <div className="divider">
                         <div className="divider-line"></div>
                         <span className="divider-text">ou continue com e-mail</span>
                         <div className="divider-line"></div>
                     </div>
 
-                    {/* Interactive Form */}
                     {error && <p className="auth-error" role="alert">{error}</p>}
                     {message && <p className="auth-message" role="status">{message}</p>}
                     <form className="form" onSubmit={handleSubmit} aria-busy={busy}>
-                        {/* Full Name */}
                         {!isLogin && (
                             <div className="form-group">
                                 <label htmlFor="input-name" className="input-label">Nome Completo</label>
                                 <div className="input-wrapper">
                                     <span className="material-symbols-outlined input-icon">person</span>
-                                    <input type="text" id="input-name" name="name" autoComplete="name"
-                                        value={name} onChange={(event) => setName(event.target.value)}
-                                        required disabled={busy} placeholder="Como podemos te chamar?" className="input-field" />
+                                    <input type="text" id="input-name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required disabled={busy} placeholder="Como podemos te chamar?" className="input-field" />
                                 </div>
                             </div>
                         )}
 
-                        {/* Email Field */}
                         <div className="form-group">
                             <label htmlFor="input-email" className="input-label">E-mail</label>
                             <div className="input-wrapper">
                                 <span className="material-symbols-outlined input-icon">mail</span>
-                                <input type="email" id="input-email" ref={emailInput} name="email" autoComplete="email"
-                                    value={email} onChange={(event) => setEmail(event.target.value)}
-                                    required disabled={busy} placeholder="seu.email@exemplo.com" className="input-field" />
+                                <input type="email" id="input-email" ref={emailInput} name="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={busy} placeholder="seu.email@exemplo.com" className="input-field" />
                             </div>
                         </div>
 
-                        {/* Password Field */}
                         <div className="form-group">
                             <div className="form-header">
                                 <label htmlFor="input-password" className="input-label">Senha</label>
@@ -96,21 +91,13 @@ export default function LoginPageMobile({ authenticated = false }: { authenticat
                             </div>
                             <div className="input-wrapper">
                                 <span className="material-symbols-outlined input-icon">lock</span>
-                                <input type={showPassword ? "text" : "password"} id="input-password" name="password"
-                                    autoComplete={isLogin ? 'current-password' : 'new-password'}
-                                    value={password} onChange={(event) => setPassword(event.target.value)}
-                                    minLength={isLogin ? undefined : 6} required disabled={busy}
-                                    placeholder="Sua senha secreta" className="input-field" />
-                                <button type="button" onClick={() => setShowPassword(!showPassword)}
-                                    className="input-action" aria-label="Alternar visibilidade de senha" aria-pressed={showPassword}>
-                                    <span className="material-symbols-outlined">
-                                        {showPassword ? "visibility_off" : "visibility"}
-                                    </span>
+                                <input type={showPassword ? 'text' : 'password'} id="input-password" name="password" autoComplete={isLogin ? 'current-password' : 'new-password'} value={password} onChange={(event) => setPassword(event.target.value)} minLength={isLogin ? undefined : 6} required disabled={busy} placeholder="Sua senha secreta" className="input-field" />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="input-action" aria-label="Alternar visibilidade de senha" aria-pressed={showPassword}>
+                                    <span className="material-symbols-outlined">{showPassword ? 'visibility_off' : 'visibility'}</span>
                                 </button>
                             </div>
                         </div>
 
-                        {/* Remember Me */}
                         <div className="checkbox-group">
                             <label className="checkbox-label">
                                 <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} disabled={busy} className="checkbox-input" />
@@ -118,14 +105,12 @@ export default function LoginPageMobile({ authenticated = false }: { authenticat
                             </label>
                         </div>
 
-                        {/* Primary CTA */}
                         <button type="submit" className="btn-primary" disabled={busy}>
-                            <span>{busy ? 'Aguarde…' : isLogin ? "Entrar na Minha Conta" : "Começar Jornada no Xadrez"}</span>
+                            <span>{busy ? 'Aguarde…' : isLogin ? 'Entrar na Minha Conta' : 'Começar Jornada no Xadrez'}</span>
                             <span className="material-symbols-outlined">arrow_forward</span>
                         </button>
                     </form>
                 </section>
-
             </main>
         </div>
     );

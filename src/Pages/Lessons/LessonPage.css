@@ -79,7 +79,7 @@
 
   .lesson-practice {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: var(--space-8);
     margin: var(--space-8) 0;
     align-items: start;
@@ -120,7 +120,7 @@
 
   .interactive-board {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     aspect-ratio: 1;
     width: 100%;
     border: 5px solid var(--board-border);
@@ -140,17 +140,55 @@
   }
 
   .board-square.light {
-    background: var(--piece-light);
+    background: var(--board-light);
     color: var(--board-light-text);
   }
 
   .board-square.dark {
-    background: var(--board-move-dot);
-    color: var(--on-primary);
+    background: var(--board-dark);
+    color: var(--board-light-text);
   }
 
   .board-square.selected {
     background: var(--board-selected);
+    box-shadow: inset 0 0 0 3px var(--board-legal);
+  }
+
+  .board-square.last-move::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px dashed var(--board-last-move);
+    pointer-events: none;
+  }
+
+  .board-square.in-check {
+    background: var(--board-check-background);
+    box-shadow: inset 0 0 0 3px var(--board-check);
+  }
+
+  .board-square.in-check::before {
+    content: '!';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    color: var(--board-check);
+    font-weight: var(--weight-extrabold);
+    line-height: 1;
+  }
+
+  .board-square.capture::before {
+    content: '';
+    position: absolute;
+    inset: 9%;
+    border: 3px solid var(--board-legal);
+    border-radius: var(--radius-round);
+    pointer-events: none;
+  }
+
+  .board-square:not(:disabled):not(:focus-visible):hover {
+    outline: 2px solid var(--board-focus);
+    outline-offset: -3px;
   }
 
   .board-square.legal {
@@ -158,13 +196,14 @@
   }
 
   .board-square:focus-visible {
+    outline: 3px solid var(--board-focus);
     outline-offset: -4px;
-    z-index: 1;
-    outline-color: var(--board-focus);
+    z-index: 2;
   }
 
   .board-square:disabled {
-    opacity: var(--opacity-disabled);
+    opacity: 1;
+    cursor: default;
   }
 
   .chess-piece {
@@ -207,6 +246,9 @@
     border-radius: var(--radius-round);
     background: var(--board-move-dot);
   }
+
+  .board-tools button:not(:disabled):hover { background: var(--surface-container); }
+  .board-tools button:not(:disabled):active { background: var(--secondary-container); }
 
   .board-help {
     margin: var(--space-3) 0;
@@ -256,6 +298,7 @@
   fieldset {
     border: 0;
     padding: 0;
+    min-inline-size: 0;
     margin: 0 0 var(--space-4);
   }
 
@@ -270,11 +313,20 @@
     gap: var(--space-3);
     padding: .8rem;
     margin: var(--space-2) 0;
-    border: 1px solid var(--surface-container-high);
+    border: 1px solid var(--outline);
     border-radius: var(--radius-sm);
     background: var(--surface-container-lowest);
     cursor: pointer;
   }
+
+  fieldset:not(:disabled) .review-option:hover { background: var(--surface-container-low); }
+  .review-option:has(input:checked) {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-color: var(--primary);
+  }
+  .review-option:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  fieldset:disabled .review-option { cursor: default; }
 
   .review-option input {
     accent-color: var(--primary);
@@ -313,7 +365,7 @@
     }
 
     .lesson-practice {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
     }
 
@@ -323,4 +375,22 @@
 
   }
 
+}
+
+.lesson-page {
+  .board-exercise, .exercise-copy { min-width: 0; }
+  .board-exercise { container-type: inline-size; }
+  .chess-piece { font-size: min(var(--text-chess), 9.5cqi); }
+  .review-option, .lesson-header, .lesson-intro, .board-feedback, .lesson-next-links { overflow-wrap: anywhere; }
+  .review-option input { flex-shrink: 0; }
+  .board-tools button, .lesson-primary { min-height: var(--touch-target); }
+  .lesson-hint, .lesson-review, .lesson-saved, .review-correct, .review-incorrect { animation: edu-feedback var(--duration-feedback) ease-out; }
+  .board-feedback > span { animation: edu-feedback var(--duration-feedback) ease-out; }
+  @media (max-width: 767px) {
+    .chess-piece { font-size: min(var(--text-chess-mobile), 9.5cqi); }
+    .lesson-review { padding: var(--space-4); }
+    .board-tools > button { flex: 1 1 auto; }
+    .lesson-primary { width: 100%; }
+    .lesson-next-links { gap: var(--space-3); }
+  }
 }

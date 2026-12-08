@@ -79,8 +79,7 @@ function Lesson({ user, lessonId, title }: { user: User; lessonId: string; title
   }
 
   return <main className="lesson-page">
-      {/* Navegação de retorno e identificação do módulo atual. */}
-      <DashboardHeader user={user} />
+    {/* Navegação de retorno e identificação do módulo atual. O cabeçalho global já é montado em LessonPage. */}
     <header className="lesson-header">
       <Link to="/inicio">← Voltar aos módulos</Link>
       <span>{module.title}</span>

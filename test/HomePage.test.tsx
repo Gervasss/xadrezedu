@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -59,4 +59,16 @@ it('mostra o erro e oferece nova consulta', async () => {
   expect(screen.queryByText('0/20')).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
   expect(retry).toHaveBeenCalledOnce();
+});
+
+
+it('mantém título, status e ação na mesma linha semântica da lição', () => {
+  vi.mocked(useLessonProgress).mockReturnValue({ uid: student.uid, status: 'loading', completed: new Set(), retry });
+  mount();
+  const title = screen.getByRole('link', { name: 'A dama, as torres e os bispos' });
+  const row = title.closest('li');
+  expect(row).not.toBeNull();
+  const item = within(row!);
+  expect(item.getByText('Conclusão não verificada')).toBeInTheDocument();
+  expect(item.getByRole('link', { name: 'Estudar' })).toHaveAttribute('href', title.getAttribute('href'));
 });
